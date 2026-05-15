@@ -69,3 +69,41 @@ cd ~/.local/share/Steam/steamrtarm64/
 ```
 
 首次启动时，Steam 会进行更新。如遇到闪退，再次运行即可。首次启动后需要登录 Steam 账户以完成初始化。
+
+---
+
+🎮 额外配置与游戏启动经验
+
+添加 Proton 与 Steam Linux 运行时
+
+前往releases下载压缩包 Proton11ARM + SteamLinuxRuntimeARM (如果你没看到可能是我还没上传，重新等会再看看吧），解压后将两个文件夹都放入以下目录：
+
+```bash
+~/.local/share/Steam/compatibilitytools.d/
+```
+
+如果该目录不存在，请先创建：
+
+```bash
+mkdir -p ~/.local/share/Steam/compatibilitytools.d/
+```
+
+创建符号链接
+
+为 Steam SDK 创建必要的软链接：
+
+```bash
+ln -s "$HOME/.local/share/Steam/linuxarm64" "$HOME/.steam/sdkarm64"
+```
+
+安装 SDL 库
+
+确保系统已安装 SDL 多媒体库：
+
+```bash
+sudo apt install libsdl2-mixer-2.0-0 libsdl2-2.0-0
+```
+
+重启 Steam
+
+完成上述步骤后，完全退出 Steam（包括后台进程），然后重新启动。
